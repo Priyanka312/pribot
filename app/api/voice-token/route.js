@@ -25,10 +25,15 @@ export async function GET(req) {
       headers: { 'xi-api-key': key },
       signal: AbortSignal.timeout(10_000)
     });
-    if (!r.ok) return Response.json({ error: 'unavailable' }, { status: 502 });
+    if (!r.ok) {
+      // Pass ElevenLabs' own reason back (never the key) so setup problems are easy to spot.
+      let reason = '';
+      try { const e = await r.json(); reason = e?.detail?.message || e?.detail?.status || (typeof e?.detail === 'string' ? e.detail : '') || e?.message || ''; } catch {}
+      return Response.json({ error: 'unavailable', detail: `ElevenLabs ${r.status}${reason ? `: ${reason}` : ''}` }, { status: 502 });
+    }
     const j = await r.json();
     return Response.json({ signedUrl: j.signed_url }, { headers: { 'Cache-Control': 'no-store' } });
-  } catch {
-    return Response.json({ error: 'unavailable' }, { status: 502 });
+  } catch (e) {
+    return Response.json({ error: 'unavailable', detail: `Could not reach ElevenLabs (${e?.name || 'error'})` }, { status: 502 });
   }
 }

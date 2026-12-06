@@ -28,13 +28,13 @@ export default function PriBot() {
     try {
       const r = await fetch('/api/voice-token');
       if (!r.ok) {
-        const { error } = await r.json().catch(() => ({}));
+        const { error, detail } = await r.json().catch(() => ({}));
         setState('idle');
         setNote(error === 'too_many'
           ? "You've called a few times already. Please try again in a little while, or email me."
           : error === 'not_configured'
             ? "PriBot isn't connected to my voice yet. Please check back soon, or email me."
-            : "PriBot couldn't connect right now. Please try again in a minute.");
+            : "PriBot couldn't connect right now. Please try again in a minute." + (detail ? ` (${detail})` : ''));
         return;
       }
       const { signedUrl } = await r.json();

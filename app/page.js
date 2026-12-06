@@ -95,9 +95,19 @@ export default function PriBot() {
             {status}
           </div>
         </div>
+        {state === 'active' && (() => {
+          const lastMe = [...msgs].reverse().find((m) => m.who === 'me');
+          const lastYou = [...msgs].reverse().find((m) => m.who === 'you');
+          return !showText && (lastMe || lastYou) ? (
+            <div className="captions" aria-live="polite">
+              {lastYou && <p className="capYou">You: {lastYou.text}</p>}
+              {lastMe && <p className="capMe">{lastMe.text}</p>}
+            </div>
+          ) : null;
+        })()}
         {state === 'active' && (
           <button className="textToggle" onClick={() => setShowText(!showText)} aria-expanded={showText}>
-            {showText ? 'Hide text' : 'Type instead or see the conversation'}
+            {showText ? 'Hide full conversation' : 'Type instead or see the full conversation'}
           </button>
         )}
         {note && <p className="note" role="alert">{note}</p>}

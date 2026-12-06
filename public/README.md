@@ -1,1 +1,1 @@
-Optional: upload your photo here as `photo.jpg` (square works best). Until then the page shows "PS".
+`avatar.svg` is the PriBot picture (chat button and header). To use your photo, upload a square image here and change `/avatar.svg` to its name (for example `/avatar.jpg`) in `components/ChatBot.js` and `components/ChatConversation.js`.

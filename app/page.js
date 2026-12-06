@@ -80,7 +80,7 @@ export default function PriBot() {
         <div className={`avatar ${state === 'active' ? (speaking ? 'speaking' : 'listening') : ''}`}><Photo /></div>
         <div className="eyebrow">PRIBOT · AI VOICE AGENT</div>
         <h1>Hi, I&apos;m Priyanka</h1>
-        <p className="lead">To get to know me more, call me by clicking the button below. Ask anything about my work, projects or skills, and I&apos;ll answer in my own voice.</p>
+        <p className="lead">To get to know me more, call me by clicking the button below. Ask anything about my work, projects or skills.</p>
 
         <div className="controls">
           {state === 'active'

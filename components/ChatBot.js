@@ -178,7 +178,7 @@ export default function ChatBot({ onNavigate }) {
           </svg>
         ) : (
           <img
-            src="/avatar.svg"
+            src="/avatar.jpg"
             alt="Chat with Priyanka's AI"
             style={{ width: 60, height: 60, objectFit: 'cover', borderRadius: '50%', transition: 'transform 0.25s cubic-bezier(.22,1,.36,1), filter 0.25s ease' }}
             onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.12)'; e.currentTarget.style.filter = 'brightness(1.1)' }}

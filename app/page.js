@@ -6,7 +6,7 @@ export default function Home() {
   return (
     <main className="page">
       <section className="hero">
-        <div className="avatar"><img src="/avatar.svg" alt="Priyanka Silveri" /></div>
+        <div className="avatar"><img src="/avatar.jpg" alt="Priyanka Silveri" /></div>
         <div className="eyebrow">PRIBOT · AI ASSISTANT</div>
         <h1>Hi, I&apos;m Priyanka</h1>
         <p className="lead">To get to know me more, chat with me or call me by clicking the button below. Ask anything about my work, projects or skills.</p>

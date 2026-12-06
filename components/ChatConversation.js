@@ -421,7 +421,7 @@ export default function ChatConversation({ onClose, fullscreen = false, autoFocu
         background: 'rgba(250,204,21,0.03)',
         display: 'flex', alignItems: 'stretch', gap: 12, flexShrink: 0,
       }}>
-        <img src="/avatar.svg" alt="" style={{ width: 46, height: 46, borderRadius: '50%', objectFit: 'cover', border: '1px solid rgba(250,204,21,0.2)', alignSelf: 'center' }} />
+        <img src="/avatar.jpg" alt="" style={{ width: 46, height: 46, borderRadius: '50%', objectFit: 'cover', border: '1px solid rgba(250,204,21,0.2)', alignSelf: 'center' }} />
         <div style={{ alignSelf: 'center' }}>
           <div style={{ fontSize: 13.5, fontWeight: 700, color: '#f5f5f5', letterSpacing: '-0.01em' }}>PriBot by Priyanka</div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 3 }}>

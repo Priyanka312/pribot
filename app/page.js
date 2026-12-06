@@ -16,6 +16,7 @@ export default function PriBot() {
   const [msgs, setMsgs] = useState([]);
   const [note, setNote] = useState('');
   const [text, setText] = useState('');
+  const [showText, setShowText] = useState(false); // voice-first: transcript and typing are opt-in
   const conv = useRef(null);
   const end = useRef(null);
 
@@ -40,7 +41,7 @@ export default function PriBot() {
       const { signedUrl } = await r.json();
       await navigator.mediaDevices.getUserMedia({ audio: true });
       const { Conversation } = await import('@elevenlabs/client');
-      setMsgs([]);
+      setMsgs([]); setShowText(false);
       conv.current = await Conversation.startSession({
         signedUrl,
         onConnect: () => setState('active'),
@@ -71,7 +72,7 @@ export default function PriBot() {
   }
 
   const status = state === 'connecting' ? 'Connecting…'
-    : state === 'active' ? (speaking ? 'Speaking…' : 'Listening… go ahead and talk')
+    : state === 'active' ? (speaking ? 'Speaking…' : 'Listening… just talk to me')
     : 'Tap Call to start';
 
   return (
@@ -94,10 +95,15 @@ export default function PriBot() {
             {status}
           </div>
         </div>
+        {state === 'active' && (
+          <button className="textToggle" onClick={() => setShowText(!showText)} aria-expanded={showText}>
+            {showText ? 'Hide text' : 'Type instead or see the conversation'}
+          </button>
+        )}
         {note && <p className="note" role="alert">{note}</p>}
       </section>
 
-      {(state === 'active' || msgs.length > 0) && (
+      {showText && (state === 'active' || msgs.length > 0) && (
         <section className="panel">
           <div className="chips">
             {SUGGESTIONS.map((s) => <button key={s} disabled={state !== 'active'} onClick={() => sendText(s)}>{s}</button>)}

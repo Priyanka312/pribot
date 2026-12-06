@@ -20,6 +20,11 @@ export default function ChatBot({ onNavigate }) {
     else setOpen(true)
   }
 
+  // If the window shrinks to phone size while the chat is open, switch to the full-screen chat.
+  useEffect(() => {
+    if (isMobile && open) { setOpen(false); setFull(true) }
+  }, [isMobile, open])
+
   // Any button on the page can open PriBot: window.dispatchEvent(new Event('pribot:open'))
   useEffect(() => {
     const onOpen = () => trigger()

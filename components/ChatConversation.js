@@ -1,5 +1,4 @@
 'use client'
-// Adapted with permission from Rohan Jauhari's RohBot (rohanjauhari.com).
 import { useState, useRef, useEffect, useCallback } from 'react'
 
 const SUGGESTED = [

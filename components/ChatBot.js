@@ -1,5 +1,4 @@
 'use client'
-// Adapted with permission from Rohan Jauhari's RohBot (rohanjauhari.com).
 import { useState, useEffect } from 'react'
 import useIsMobile from '../hooks/useIsMobile'
 import ChatConversation from './ChatConversation'

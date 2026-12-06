@@ -1,6 +1,6 @@
 # PriBot · Priyanka's AI assistant
 
-A RohBot-style chat assistant (adapted with permission from Rohan Jauhari's RohBot). A gold button sits in the corner of the page; it opens a chat where visitors can:
+An AI chat assistant. A gold button sits in the corner of the page; it opens a chat where visitors can:
 
 - **Chat** by typing. Answers stream in, written as Priyanka, using only her knowledge base. (Free, via Groq.)
 - **Call** her live with the green Call button. The conversation appears as chat messages, with a status bar ("Priyanka is speaking… / Listening…") and End call. They can still type mid-call, for example an email address. (ElevenLabs Agents.)

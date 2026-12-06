@@ -46,7 +46,3 @@ footer { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px 20px; justi
 @media (prefers-reduced-motion: reduce) { .avatar.speaking, .wave i { animation: none; } }
 .textToggle { margin-top: 18px; background: none; border: 0; color: var(--muted); font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; padding: 0 8px; }
 .textToggle:hover { color: #fff; }
-.captions { margin-top: 22px; max-width: 620px; min-height: 60px; text-align: center; }
-.captions p { margin: 0; }
-.capMe { font-size: 20px; line-height: 1.5; color: #fff; font-weight: 500; }
-.capYou { font-size: 14px; color: var(--muted); margin-bottom: 8px !important; }
